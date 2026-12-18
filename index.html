@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanossembly: design a machine, check the math, build it</title>
+<meta name="description" content="Design a robot arm, car, boat, drone or humanoid machine in your browser, check the physics, then get assembly steps, parts, wiring and code.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>try{var t=localStorage.getItem('mechanossembly:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="img/favicon.svg" alt="Mechanossembly logo" width="32" height="32"><span>Mechanossembly</span></a>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="build.html">Workbench</a></li>
+      <li><a href="shapes.html">Shape Studio</a></li>
+      <li><a href="guide.html">Guide</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Light</span></button>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">Design a machine. Check the math. Then build it.</h1>
+        <p>Pick a robot arm, car, boat, drone or walking robot, change its parts in 3D, and watch every check turn green before you buy a single screw. Then get the steps, parts list, wiring and code.</p>
+        <div class="cta-row">
+          <a class="btn accent" href="build.html">Start building</a>
+          <a class="btn ghost" href="guide.html">New here? Read the guide</a>
+        </div>
+      </div>
+      <img class="hero-img" src="img/hero.svg" width="640" height="480" alt="A 3D-printed robot arm on a wooden base reaching for a green block, with three check results beside it: shoulder torque 33 percent, tipping over 55 percent, payload 91 grams maximum.">
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="lead">Three steps, all in your browser. Nothing to install, free to use.</p>
+      <ol class="steps3">
+        <li><img src="img/step-pick.svg" width="64" height="64" alt="Four tiles, one highlighted, standing for choosing a starter machine"><h3>1. Pick a machine</h3><p>Start from a working design, or type an idea like "a boat that carries cargo" and it loads the closest one.</p></li>
+        <li><img src="img/step-check.svg" width="64" height="64" alt="Three bars in green and amber, standing for pass and warning checks"><h3>2. Change it until it checks out</h3><p>Swap motors, materials, sizes and batteries. Torque, strength, weight, balance, buoyancy and power are checked instantly.</p></li>
+        <li><img src="img/step-build.svg" width="64" height="64" alt="Three stacked blocks, standing for building step by step"><h3>3. Build it for real</h3><p>Follow the 3D assembly steps, buy from the parts list, wire it from the table and upload the ready-made code.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="lib-title">
+    <div class="wrap">
+      <h2 id="lib-title">Five starter machines</h2>
+      <p class="lead">Each one is a complete, working design you can change part by part.</p>
+      <ul class="cards">
+        <li><a href="build.html#arm"><img src="img/arm.svg" width="240" height="160" alt="Orange robot arm with a two-finger gripper on a wooden base"><div class="body"><h3>Robotic arm</h3><span class="muted small">Joint torque, reach, tipping, grip</span><span class="go">Open the arm</span></div></a></li>
+        <li><a href="build.html#car"><img src="img/car.svg" width="240" height="160" alt="Four-wheel robot car with a battery, controller and distance sensor on top"><div class="body"><h3>RC car</h3><span class="muted small">Hill climbing, speed, rollover</span><span class="go">Open the car</span></div></a></li>
+        <li><a href="build.html#boat"><img src="img/boat.svg" width="240" height="160" alt="Blue boat hull floating on water with a cargo box on deck"><div class="body"><h3>Boat</h3><span class="muted small">Buoyancy, stability, thrust</span><span class="go">Open the boat</span></div></a></li>
+        <li><a href="build.html#drone"><img src="img/drone.svg" width="240" height="160" alt="Quadcopter drone with four propellers carrying a small green package"><div class="body"><h3>Drone</h3><span class="muted small">Thrust-to-weight, flight time</span><span class="go">Open the drone</span></div></a></li>
+        <li><a href="build.html#humanoid"><img src="img/humanoid.svg" width="240" height="160" alt="Small silver humanoid robot with servo joints, waving one arm"><div class="body"><h3>Humanoid</h3><span class="muted small">Balance, leg torque, walking</span><span class="go">Open the humanoid</span></div></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feat-title">
+    <div class="wrap">
+      <h2 id="feat-title">Made for first-time builders</h2>
+      <p class="lead">Every number comes with a plain-language reason and a suggested fix.</p>
+      <div class="feature-grid">
+        <article class="feature"><h3>Checks you can understand</h3><p>Green, amber or red, with why. "Shoulder servo at 94%: shorten the upper arm or pick a stronger servo."</p></article>
+        <article class="feature"><h3>Materials that matter</h3><p>PLA, PETG, aluminum, plywood, carbon fiber and more. Mass and strength change with the material and 3D-print infill.</p></article>
+        <article class="feature"><h3>Watch it move</h3><p>The arm picks up a block that really falls when dropped. The boat sinks deeper with cargo. The drone drops its payload.</p></article>
+        <article class="feature"><h3>Step-by-step assembly</h3><p>Each step lights up its parts in 3D, with tips that save you from the usual beginner mistakes.</p></article>
+        <article class="feature"><h3>Ready-made code</h3><p>Arduino and ESP32 sketches with Wi-Fi or Bluetooth remotes, failsafes and smooth motion, plus drone flight-controller setup.</p></article>
+        <article class="feature"><h3>Make your own shapes</h3><p>The Shape Studio lets you build custom parts from simple shapes, see their weight, and export them to 3D print.</p></article>
+      </div>
+      <div class="big-figures" role="list">
+        <div role="listitem"><strong>5</strong>starter machines</div>
+        <div role="listitem"><strong>14</strong>materials</div>
+        <div role="listitem"><strong>60+</strong>parts in the catalog</div>
+        <div role="listitem"><strong>0</strong>sign-ups needed</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 id="cta-title">Ready to try your idea?</h2>
+      <a class="btn accent" href="build.html">Open the workbench</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Mechanossembly</strong>: design it, check the math, then build it.<br><span class="small">All numbers are estimates. Check your real parts and test safely.</span></p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="build.html">Workbench</a></li>
+        <li><a href="shapes.html">Shape Studio</a></li>
+        <li><a href="guide.html">Guide</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Mechanossembly</title>
+<meta name="description" content="Beginner guide to Mechanossembly: using the workbench, reading checks, glossary, safety and FAQ.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>try{var t=localStorage.getItem('mechanossembly:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="img/favicon.svg" alt="Mechanossembly logo" width="32" height="32"><span>Mechanossembly</span></a>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="build.html">Workbench</a></li>
+      <li><a href="shapes.html">Shape Studio</a></li>
+      <li><a href="guide.html" aria-current="page">Guide</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Light</span></button>
+  </nav>
+</header>
+<main id="main">
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#start">Getting started</a></li>
+        <li><a href="#checks">Reading the checks</a></li>
+        <li><a href="#machines">The five machines</a></li>
+        <li><a href="#studio">Shape Studio</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <article class="prose">
+      <h1>Beginner's guide</h1>
+      <p class="lead">Everything you need to go from an idea to a machine that works, in about ten minutes of reading.</p>
+
+      <section id="start" aria-labelledby="h-start">
+        <h2 id="h-start">Getting started</h2>
+        <ol>
+          <li><strong>Open the <a href="build.html">Workbench</a></strong> and pick a machine from the row of buttons, or type your idea in the box at the top and press <em>Build it</em>.</li>
+          <li><strong>Change parts in the build panel</strong> on the left: sizes, materials, motors, batteries and the controller board.</li>
+          <li><strong>Watch the checks</strong> on the right. Keep changing parts until they're green.</li>
+          <li><strong>Press "How it moves"</strong> to watch it work in 3D, and click any part to see its mass and checks.</li>
+          <li><strong>Use the tabs under the 3D view:</strong> Assembly (step by step, highlighted in 3D), Parts list, Wiring and Code.</li>
+        </ol>
+        <p>The first time you open the workbench, a short tour points these out. You can replay it any time with the <em>Help tour</em> button.</p>
+      </section>
+
+      <section id="checks" aria-labelledby="h-checks">
+        <h2 id="h-checks">Reading the checks</h2>
+        <div class="status-key">
+          <div class="verdict" data-s="pass"><strong>Pass</strong><span>Works with a healthy margin.</span></div>
+          <div class="verdict" data-s="warn"><strong>Warning</strong><span>Should work, but it's close to a limit or needs care (like sealing wood for a boat).</span></div>
+          <div class="verdict" data-s="fail"><strong>Problem</strong><span>Would fail, overheat, tip, sink or get damaged. Open it to see the fix.</span></div>
+        </div>
+        <p>Checks are worked out for the hardest moment each machine faces: the arm stretched out flat, the car climbing your chosen hill, the drone at full throttle, the humanoid standing on one leg mid-step. Notes in blue are information, like runtime and top speed.</p>
+        <p>Turn on <em>Stress colors</em> to see which parts are the problem, right on the 3D model.</p>
+      </section>
+
+      <section id="machines" aria-labelledby="h-machines">
+        <h2 id="h-machines">The five machines</h2>
+        <h3>Robotic arm</h3><p>Checks each joint's servo torque, how strong and stiff the links are, whether the base tips over, and grip strength. Its demo picks up a block with real gravity.</p>
+        <h3>RC car</h3><p>Checks motor torque on a hill, wheel grip, motor driver current, voltages, chassis strength and rolling over in turns.</p>
+        <h3>Boat</h3><p>Checks buoyancy (how deep it sits), stability (whether it rights itself), thrust and water-safe materials. In the demo it drops its cargo and you can watch it rise.</p>
+        <h3>Drone</h3><p>Checks thrust-to-weight, flight time, battery and ESC ratings, propeller clearance and arm strength. Flight runs on a proper flight controller, so the Code tab gives you its setup.</p>
+        <h3>Humanoid</h3><p>Checks leg and arm servo torque while walking, standing balance and power. Its code includes walking and waving moves.</p>
+      </section>
+
+      <section id="studio" aria-labelledby="h-studio">
+        <h2 id="h-studio">Shape Studio</h2>
+        <p>The <a href="shapes.html">Shape Studio</a> is a simple 3D modelling space for custom parts: a bracket, a sensor mount, a battery box. Add shapes, drag the arrows to move them (or type exact numbers), pick a material to see the weight, and export an STL file for your slicer.</p>
+      </section>
+
+      <section id="glossary" aria-labelledby="h-gloss">
+        <h2 id="h-gloss">Glossary</h2>
+        <dl class="glossary">
+          <dt>Torque</dt><dd>Twisting force. In hobby servos it's given in kg·cm: 10 kg·cm can hold 10 kg on a 1 cm lever, or 1 kg on a 10 cm lever.</dd>
+          <dt>Stall torque</dt><dd>The most a motor or servo can push before it stops. Stay well under it.</dd>
+          <dt>Safety factor</dt><dd>How many times stronger a part is than the load on it. 3× or more is comfortable; brittle materials need more.</dd>
+          <dt>Infill</dt><dd>How solid the inside of a 3D print is, from hollow (0%) to solid (100%).</dd>
+          <dt>Center of mass</dt><dd>The balance point. If it moves outside the base or feet, the machine tips over. Turn on <em>Balance</em> in the 3D view to see it.</dd>
+          <dt>Draft and freeboard</dt><dd>How deep a boat sits in the water, and how much hull is left above it.</dd>
+          <dt>Metacentric height (GM)</dt><dd>A measure of how strongly a boat rolls back upright. Bigger is steadier; below zero, it capsizes.</dd>
+          <dt>Thrust-to-weight</dt><dd>Total motor thrust divided by weight. A drone needs at least 2:1 to fly with control.</dd>
+          <dt>C rating</dt><dd>How fast a LiPo battery can safely deliver current. A 1500 mAh 100C pack can give 150 A.</dd>
+          <dt>ESC</dt><dd>Electronic speed controller: turns signals from the controller into motor power.</dd>
+          <dt>UBEC</dt><dd>A small regulator that turns battery voltage into a steady 5 or 6 V for servos and electronics.</dd>
+          <dt>PWM</dt><dd>The pulse signal that tells servos where to point and ESCs how fast to spin.</dd>
+        </dl>
+      </section>
+
+      <section id="safety" aria-labelledby="h-safety">
+        <h2 id="h-safety">Safety</h2>
+        <div class="callout"><strong>Before you power anything:</strong> check the wiring against the Wiring tab, keep hands clear of moving parts, and test with no load first.</div>
+        <ul>
+          <li>Never power servos or motors from the controller board's 5 V pin.</li>
+          <li>Charge LiPo batteries with a LiPo charger, on a fireproof surface, never unattended.</li>
+          <li>Take propellers off for every bench test.</li>
+          <li>Keep boats' electronics sealed, and test in shallow water first.</li>
+          <li>Wear eye protection when cutting carbon fiber or metal, and a mask for carbon dust.</li>
+        </ul>
+      </section>
+
+      <section id="faq" aria-labelledby="h-faq" class="faq">
+        <h2 id="h-faq">Questions</h2>
+        <div class="faq-tools">
+          <label for="faq-search">Search the questions</label>
+          <input id="faq-search" type="search" placeholder="e.g. servo, battery, infill" autocomplete="off">
+          <div class="filters" role="group" aria-label="Filter by topic">
+            <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-cat="start" aria-pressed="false">Getting started</button>
+            <button class="chip" type="button" data-cat="checks" aria-pressed="false">Checks</button>
+            <button class="chip" type="button" data-cat="materials" aria-pressed="false">Materials</button>
+            <button class="chip" type="button" data-cat="build" aria-pressed="false">Building</button>
+            <button class="chip" type="button" data-cat="safety" aria-pressed="false">Safety</button>
+          </div>
+          <p id="faq-count" class="muted small" role="status"></p>
+        </div>
+        <details data-cat="start"><summary>Do I need to know electronics to use this?</summary><p>No. Start from a starter machine and follow the checks: each one says in plain words what's wrong and how to fix it. The Assembly, Wiring and Code tabs take you from parts to a working robot.</p></details>
+        <details data-cat="start"><summary>Is it free? Do I need an account?</summary><p>It's free and there's no account. Your designs are saved in your own browser. Use Save design to keep a copy as a file.</p></details>
+        <details data-cat="start"><summary>How do I turn the 3D view?</summary><p>Drag with one finger or the mouse to turn it, pinch or scroll to zoom, and use two fingers or right-drag to slide it. Fit view brings everything back into frame.</p></details>
+        <details data-cat="checks"><summary>What does a red check mean?</summary><p>The design would fail or damage something in its hardest moment: a servo that can't hold the load, a hull that sinks, a battery that can't supply the current. Open the check to see the fix.</p></details>
+        <details data-cat="checks"><summary>Why does the arm check the "stretched out" pose?</summary><p>Gravity pulls hardest on the joints when the arm is straight out to the side. If it works there, it works everywhere else.</p></details>
+        <details data-cat="checks"><summary>How accurate are the numbers?</summary><p>They're estimates from simplified physics and typical part specs. They catch the big mistakes reliably. Real parts vary by seller, so check your actual datasheets and test unloaded first.</p></details>
+        <details data-cat="checks"><summary>Why keep servos under 50% of their torque?</summary><p>Servo torque ratings are stall figures: the most they can do before stopping. Running near that makes them hot, noisy and short-lived. Under 50% leaves room for speeding up and slowing down.</p></details>
+        <details data-cat="materials"><summary>Which material should I start with?</summary><p>PLA if you have a 3D printer: cheap and stiff, but brittle. PETG is tougher and handles water. Plywood and acrylic are great if you can laser cut. Aluminum and carbon fiber for strong, light parts.</p></details>
+        <details data-cat="materials"><summary>What does infill change?</summary><p>Infill is how solid the inside of a 3D print is. More infill makes parts heavier and stronger. 20 to 40% suits most robot parts; use more for parts that carry big loads.</p></details>
+        <details data-cat="build"><summary>The generated code won't upload. What should I check?</summary><p>Pick the right board in the Arduino IDE (Arduino Uno or "ESP32 Dev Module"), install the libraries listed above the code, and unplug anything on pins D0 and D1 while uploading.</p></details>
+        <details data-cat="build"><summary>My servos twitch or the board keeps resetting.</summary><p>That's almost always power. Give the servos their own supply, connect all grounds together, and add a large capacitor across the servo power. Never power servos from the board's 5 V pin.</p></details>
+        <details data-cat="build"><summary>Can I use my own custom part?</summary><p>Design it in the Shape Studio to see its size and weight and export an STL to print. Then pick "Custom material" in the workbench and enter your numbers so the checks match.</p></details>
+        <details data-cat="safety"><summary>Are LiPo batteries dangerous?</summary><p>They can catch fire if punctured, short-circuited, over-charged or drained too far. Use a proper LiPo charger, never charge unattended, and store them in a fireproof bag.</p></details>
+        <details data-cat="safety"><summary>What's the safest way to test a drone?</summary><p>Props off for every bench test. First hover outdoors, away from people, with a smoke stopper used for the first power-up. Check local rules: many countries require registration at 250 g and above.</p></details>
+        <p id="faq-empty" class="empty" hidden>No questions match. Try a different word or topic.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Mechanossembly</strong>: design it, check the math, then build it.<br><span class="small">All numbers are estimates. Check your real parts and test safely.</span></p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="build.html">Workbench</a></li>
+        <li><a href="shapes.html">Shape Studio</a></li>
+        <li><a href="guide.html">Guide</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="js/site.js"></script>
+<script src="js/guide.js"></script>
+</body>
+</html>

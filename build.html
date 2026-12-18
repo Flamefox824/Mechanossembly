@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench · Mechanossembly</title>
+<meta name="description" content="Design and check a machine in 3D: parts, materials, physics checks, assembly, wiring and code.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>try{var t=localStorage.getItem('mechanossembly:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="app-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="img/favicon.svg" alt="Mechanossembly logo" width="32" height="32"><span>Mechanossembly</span></a>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="build.html" aria-current="page">Workbench</a></li>
+      <li><a href="shapes.html">Shape Studio</a></li>
+      <li><a href="guide.html">Guide</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Light</span></button>
+  </nav>
+</header>
+<main id="main" class="app-main">
+  <section class="wb-bar" aria-label="Project">
+    <h1><span class="muted">Workbench:</span> <span id="workbench-title">Robotic arm</span></h1>
+    <form id="idea-form" class="idea" novalidate>
+      <label for="idea">Describe what you want to build</label>
+      <input id="idea" type="text" placeholder="e.g. a small arm I control from my phone" autocomplete="off" minlength="3" maxlength="120" aria-describedby="idea-error">
+      <button class="btn accent" type="submit">Build it</button>
+      <p id="idea-error" class="error" role="alert" hidden></p>
+    </form>
+    <div class="actions">
+      <button id="undo" class="btn ghost sm" type="button" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="redo" class="btn ghost sm" type="button" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      <button id="export" class="btn ghost sm" type="button">Save design</button>
+      <label class="btn ghost sm file-btn">Open design<input id="import" type="file" accept=".json,application/json"></label>
+      <button id="reset" class="btn ghost sm" type="button">Start over</button>
+      <button id="help" class="btn ghost sm" type="button">Help tour</button>
+    </div>
+  </section>
+
+  <nav class="lib" aria-label="Starter machines">
+    <span class="lib-label" id="lib-label">Machine</span>
+    <div id="templates" class="chips" role="group" aria-labelledby="lib-label"></div>
+  </nav>
+
+  <div class="app">
+    <aside class="left" aria-labelledby="build-title">
+      <div class="panel-head">
+        <h2 id="build-title" class="sr">Build panel</h2>
+        <label for="design-name" class="sr">Design name</label>
+        <input id="design-name" class="name-input" type="text" maxlength="60" value="My design">
+        <p class="muted small">Change any part and every check updates instantly.</p>
+      </div>
+      <div id="build"><p class="muted small">Loading the workbench…</p></div>
+    </aside>
+
+    <section class="center" aria-label="3D view and build details">
+      <div class="stage">
+        <div id="viewport" class="viewport" role="img" aria-label="3D view of the design. Drag to turn it, scroll to zoom, click a part for details."></div>
+        <div class="toolbar" role="toolbar" aria-label="View options">
+          <button type="button" class="tbtn" data-view="demo" aria-pressed="false">How it moves</button>
+          <button type="button" class="tbtn" data-view="explode" aria-pressed="false">Exploded</button>
+          <button type="button" class="tbtn" data-view="stress" aria-pressed="false">Stress colors</button>
+          <button type="button" class="tbtn" data-view="reach" aria-pressed="false">Reach</button>
+          <button type="button" class="tbtn" data-view="com" aria-pressed="false">Balance</button>
+          <button type="button" class="tbtn" id="fit">Fit view</button>
+        </div>
+        <div id="legend" class="legend" hidden><span data-s="pass">Pass</span><span data-s="warn">Warning</span><span data-s="fail">Problem</span></div>
+        <p id="demo-note" class="demo-note" hidden>Simulation running, with payload physics</p>
+        <details id="pose-wrap" class="pose-wrap" open hidden><summary id="pose-title">Joints</summary><div id="pose" class="pose"></div></details>
+        <div id="pick" class="pick" role="dialog" aria-label="Part details" hidden></div>
+      </div>
+      <div class="tabs">
+        <div role="tablist" class="tablist" aria-label="Build details">
+          <button role="tab" id="tab-assembly" type="button" data-tab="assembly" aria-selected="true" aria-controls="tab-body">Assembly</button>
+          <button role="tab" id="tab-parts" type="button" data-tab="parts" aria-selected="false" aria-controls="tab-body" tabindex="-1">Parts list</button>
+          <button role="tab" id="tab-wiring" type="button" data-tab="wiring" aria-selected="false" aria-controls="tab-body" tabindex="-1">Wiring</button>
+          <button role="tab" id="tab-code" type="button" data-tab="code" aria-selected="false" aria-controls="tab-body" tabindex="-1">Code</button>
+        </div>
+        <div id="tab-body" class="tab-body" role="tabpanel" aria-labelledby="tab-assembly" tabindex="0"></div>
+      </div>
+    </section>
+
+    <aside class="right" aria-labelledby="checks-title">
+      <div id="summary"></div>
+      <h2 class="checks-title" id="checks-title">Checks <span class="muted small">for the hardest moment it faces</span></h2>
+      <div id="checks" class="checks"></div>
+    </aside>
+  </div>
+  <noscript><p class="nojs">The workbench needs JavaScript and WebGL.</p></noscript>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="js/site.js"></script>
+<script type="module" src="js/workbench.js"></script>
+</body>
+</html>

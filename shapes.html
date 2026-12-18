@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape Studio · Mechanossembly</title>
+<meta name="description" content="Make custom parts from simple shapes, see their mass, and export STL for 3D printing.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>try{var t=localStorage.getItem('mechanossembly:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="app-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="img/favicon.svg" alt="Mechanossembly logo" width="32" height="32"><span>Mechanossembly</span></a>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="build.html">Workbench</a></li>
+      <li><a href="shapes.html" aria-current="page">Shape Studio</a></li>
+      <li><a href="guide.html">Guide</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Light</span></button>
+  </nav>
+</header>
+<main id="main" class="app-main">
+  <section class="wb-bar" aria-label="Shape Studio tools">
+    <h1>Shape Studio</h1>
+    <p class="muted small bar-note">Build a custom part from simple shapes. See its size and weight, then export it to 3D print.</p>
+    <div class="actions">
+      <button id="s-undo" class="btn ghost sm" type="button">Undo</button>
+      <button id="s-redo" class="btn ghost sm" type="button">Redo</button>
+      <button id="s-stl" class="btn sm" type="button">Export STL</button>
+      <button id="s-save" class="btn ghost sm" type="button">Save</button>
+      <label class="btn ghost sm file-btn">Open<input id="s-open" type="file" accept=".json,application/json"></label>
+      <button id="s-clear" class="btn ghost sm" type="button">Clear</button>
+    </div>
+  </section>
+  <div class="studio-app">
+    <aside class="left" aria-labelledby="add-title">
+      <section class="card">
+        <h2 id="add-title" class="card-title">Add a shape</h2>
+        <div class="add-grid" id="add-shapes"></div>
+      </section>
+      <section class="card">
+        <h2 class="card-title" id="list-title">Shapes in this part</h2>
+        <ul id="shape-list" class="shape-list" aria-labelledby="list-title"></ul>
+      </section>
+    </aside>
+    <section class="stage" aria-label="3D modelling space">
+      <div id="studio-view" class="viewport" role="img" aria-label="3D modelling space. Drag empty space to turn the view, drag the arrows to move the selected shape."></div>
+      <div class="toolbar" role="toolbar" aria-label="Tools">
+        <button type="button" class="tbtn" data-mode="translate" aria-pressed="true">Move (W)</button>
+        <button type="button" class="tbtn" data-mode="rotate" aria-pressed="false">Rotate (E)</button>
+        <button type="button" class="tbtn" data-mode="scale" aria-pressed="false">Resize (R)</button>
+        <button type="button" class="tbtn" id="s-snap" aria-pressed="true">Snap to 5 mm</button>
+        <button type="button" class="tbtn" id="s-fit">Fit view</button>
+      </div>
+      <p class="studio-help">Click a shape to select it. Delete removes it, Ctrl+D duplicates it.</p>
+    </section>
+    <aside class="right" aria-labelledby="props-title">
+      <section class="card">
+        <h2 id="props-title" class="card-title">Selected shape</h2>
+        <form id="props" novalidate><p class="empty">Add or click a shape to edit it.</p></form>
+      </section>
+      <section class="card" aria-labelledby="totals-title">
+        <h2 id="totals-title" class="card-title">Whole part</h2>
+        <dl id="totals" class="tiles"></dl>
+        <p class="muted small">Overlapping shapes are counted twice, so keep them apart or treat the mass as an upper limit.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="js/site.js"></script>
+<script type="module" src="js/shapes.js"></script>
+</body>
+</html>
