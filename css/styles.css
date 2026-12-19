@@ -194,18 +194,19 @@ body.app-page { display: flex; flex-direction: column; min-height: 100vh; }
 .chip[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .app { flex: 1; display: grid; grid-template-columns: 340px minmax(0, 1fr) 340px; grid-template-areas: "left center right"; grid-template-rows: minmax(0, 1fr); min-height: 560px; }
 .left { grid-area: left; overflow-y: auto; border-right: 1px solid var(--line); padding: 16px; background: var(--panel); }
-.center { grid-area: center; display: grid; grid-template-rows: minmax(320px, 60%) minmax(0, 1fr); min-height: 0; overflow: hidden; }
+.center { grid-area: center; display: grid; grid-template-rows: minmax(140px, var(--stage-h, 60%)) 10px minmax(0, 1fr); min-height: 0; overflow: hidden; }
+.center .stage { min-height: 140px; }
 .right { grid-area: right; overflow-y: auto; border-left: 1px solid var(--line); padding: 16px; }
 @media (max-width: 1180px) {
   .app { grid-template-columns: 320px minmax(0, 1fr); grid-template-areas: "center center" "right left"; grid-template-rows: auto; }
-  .center { grid-template-rows: 62vh auto; overflow: visible; }
+  .center { grid-template-rows: var(--stage-h, 62vh) 10px auto; overflow: visible; }
   .left { border-right: 0; border-top: 1px solid var(--line); }
   .right { border-left: 0; border-top: 1px solid var(--line); }
   .tabs .tab-body { max-height: none; }
 }
 @media (max-width: 760px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "center" "right" "left"; }
-  .center { grid-template-rows: 56vh auto; }
+  .center { grid-template-rows: var(--stage-h, 56vh) 10px auto; }
   .wb-bar, .lib { padding: 10px 14px; }
   .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
   .actions .btn { white-space: normal; padding: 0 6px; line-height: 1.15; text-align: center; }
@@ -239,7 +240,7 @@ body.app-page { display: flex; flex-direction: column; min-height: 100vh; }
 .legend [data-s=warn]::before { background: #f0a020; }
 .legend [data-s=fail]::before { background: #e5484d; }
 .pose-wrap { position: absolute; left: 12px; bottom: 12px; width: min(340px, calc(100% - 24px)); max-height: calc(100% - 70px); overflow-y: auto; background: color-mix(in srgb, var(--bg) 94%, transparent); border: 1px solid var(--line); border-radius: var(--radius); }
-.pose-wrap > summary { cursor: pointer; padding: 10px 12px; font: 600 15px var(--head); min-height: 40px; }
+.pose-wrap > summary { cursor: grab; touch-action: none; user-select: none; padding: 10px 12px; font: 600 15px var(--head); min-height: 40px; }
 .pose { padding: 0 12px 10px; }
 .pose.dim { opacity: 0.5; }
 .pose-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
@@ -379,3 +380,38 @@ pre.code { margin: 0; padding: 14px; border-radius: var(--radius); background: l
   body.app-page { height: 100vh; overflow: hidden; }
   .app-main, .app, .studio-app { min-height: 0; }
 }
+
+/* ---------- Movable controls panel and resizable 3D view ---------- */
+.splitter { position: relative; background: var(--line); cursor: row-resize; touch-action: none; z-index: 2; }
+.splitter::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 4px; transform: translate(-50%, -50%); border-radius: 2px; background: var(--muted); opacity: .6; }
+.splitter:hover, .splitter.dragging { background: light-dark(#cfe3f5, #26405e); }
+.splitter:hover::after, .splitter.dragging::after { opacity: 1; }
+.splitter:focus-visible { outline: 3px solid var(--accent, #f08a24); outline-offset: -3px; }
+.win-bar { display: none; }
+.left .panel-head, .left #build { zoom: var(--win-scale, 1); }
+@media (min-width: 1181px) {
+  .win-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -16px -16px 12px; padding: 6px 10px 6px 14px; position: sticky; top: -16px; z-index: 3; background: var(--panel); border-bottom: 1px solid var(--line); touch-action: none; }
+  .win-title { font: 600 13px var(--head); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .win-btns { display: flex; gap: 4px; }
+  .win-btn { min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font: 600 12px var(--body, inherit); cursor: pointer; }
+  .win-btn:hover { background: light-dark(#eaf3fb, #1b2d44); }
+  .win-btn[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .app.left-floating { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "center right"; }
+  .app.left-floating .left { position: fixed; z-index: 30; min-width: 240px; min-height: 120px; max-width: 90vw; max-height: 90vh; resize: both; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 44px rgb(0 0 0 / .32); }
+  .app.left-floating .win-bar { cursor: move; border-radius: 12px 12px 0 0; }
+  .left.minimised { overflow: hidden; padding-bottom: 0; }
+  .left.minimised .win-bar { margin-bottom: 0; border-bottom: 0; }
+  .left.minimised .panel-head, .left.minimised #build { display: none; }
+  .app:not(.left-floating) .left.minimised { height: auto; align-self: start; }
+  .app.left-floating .left.minimised { height: auto !important; resize: none; min-height: 0; }
+}
+@media (max-width: 1180px) {
+  .app .left { position: static !important; width: auto !important; height: auto !important; left: auto !important; top: auto !important; resize: none; }
+}
+
+/* the Joints / Controls panel on the 3D view can be moved and resized */
+.pose-wrap { overflow: auto; min-width: 220px; min-height: 48px; max-width: calc(100% - 24px); }
+.pose-wrap:not([open]) { height: auto !important; min-height: 0; }
+.pose-grip { position: sticky; bottom: 0; display: block; margin: -18px 0 0 auto; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, var(--muted) 50%, var(--muted) 58%, transparent 58%, transparent 70%, var(--muted) 70%, var(--muted) 78%, transparent 78%); opacity: .7; }
+.pose-grip:hover { opacity: 1; }
+.pose-wrap > summary:active { cursor: grabbing; }

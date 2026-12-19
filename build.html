@@ -59,6 +59,15 @@
 
   <div class="app">
     <aside class="left" aria-labelledby="build-title">
+      <div class="win-bar" id="win-bar">
+        <span class="win-title" id="win-title">Controls</span>
+        <div class="win-btns" role="group" aria-label="Controls panel layout">
+          <button type="button" id="win-smaller" class="win-btn" aria-label="Make the controls smaller" title="Smaller">A&minus;</button>
+          <button type="button" id="win-larger" class="win-btn" aria-label="Make the controls larger" title="Larger">A+</button>
+          <button type="button" id="win-min" class="win-btn" aria-expanded="true" aria-controls="build" title="Hide or show the controls">Hide</button>
+          <button type="button" id="win-float" class="win-btn" aria-pressed="false" title="Float the controls so you can move and resize them">Float</button>
+        </div>
+      </div>
       <div class="panel-head">
         <h2 id="build-title" class="sr">Build panel</h2>
         <label for="design-name" class="sr">Design name</label>
@@ -84,6 +93,7 @@
         <details id="pose-wrap" class="pose-wrap" open hidden><summary id="pose-title">Joints</summary><div id="pose" class="pose"></div></details>
         <div id="pick" class="pick" role="dialog" aria-label="Part details" hidden></div>
       </div>
+      <div id="splitter" class="splitter" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize the 3D view. Drag up or down, or use the up and down arrow keys. Double-click to reset."></div>
       <div class="tabs">
         <div role="tablist" class="tablist" aria-label="Build details">
           <button role="tab" id="tab-assembly" type="button" data-tab="assembly" aria-selected="true" aria-controls="tab-body">Assembly</button>
@@ -106,5 +116,6 @@
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="js/site.js"></script>
 <script type="module" src="js/workbench.js"></script>
+<script type="module" src="js/layout.js"></script>
 </body>
 </html>
